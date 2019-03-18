@@ -118,4 +118,71 @@ with the added bonus that the compiler can enforce type safety on the parts of t
 
 In .NET 4.0, the expression tree API was extended to allow for statements, not just expressions. This expands the possibilities of dynamic execution.
 
-For example, 
+For example, consider the following C# code:
+```csharp
+var hour = DateTime.Now.Hour;
+string msg;
+if (hour >= 6 && hour <= 18) {
+    msg = "Good day";
+} else {
+    msg = "Good night";
+}
+Console.WriteLine(msg);
+```
+We can construct the same code using the expression tree API:
+```csharp
+// using static System.Linq.Expressions.Expression
+
+var hour = Variable(typeof(int), "hour");
+var msg = Variable(typeof(string), "msg");
+var block = Block(
+    // specify the variables available within the block
+    new [] { hour, msg},
+    // hour =
+    Assign(hour,
+        // DateTime.Now.Hour
+        MakeMemberAccess(
+            MakeMemberAccess(
+                null,
+                typeof(DateTime).GetMember("Now").Single()
+            ),
+            typeof(DateTime).GetMember("Hour").Single()
+        )
+    ),
+    // if ( ... ) { ... } else { ... }
+    IfThenElse(
+        // ... && ...
+        AndAlso(
+            // hour >= 6
+            GreaterThanOrEqual(
+                hour,
+                Constant(6)
+            ),
+            // hour <= 18
+            LessThanOrEqual(
+                hour,
+                Constant(18)
+            )
+        ),
+        // msg = "Good day"
+        Assign(msg, Constant("Good day")),
+        // msg = Good night"
+        Assign(msg, Constant("Good night"))
+    ),
+    // Console.WriteLine(msg);
+    Call(
+        typeof(Console).GetMethod("WriteLine", new [] {typeof(object)}),
+        msg
+    )
+);
+```
+and create a delegate instance out of it:
+```csharp
+Expression<Action> expr = Lambda<Action>(block);
+Action action = expr.Compile();
+```
+which we can then invoke, like any other delegate instance:
+```csharp
+action.Invoke();
+```
+This is admittedly a very roundabout way of doing something that could easily be done in plain C# code, but that is only because we know the types at design time. The code would look virtually the same if all we had was the runtime type of some arbitrary property; but  we could still write something that responded to the available runtime type. For example, you could write a different addition method for each numeric type.
