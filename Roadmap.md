@@ -5,7 +5,7 @@
 
 ### Visualizer
 
-* Treeview nodes context menu:
+* [Treeview nodes context menu](https://github.com/zspitz/ExpressionToString/issues/63):
     * [Open a new window for the evaluated result of the node](https://github.com/zspitz/ExpressionToString/issues/49#issuecomment-473118804) , for nodes whose type is an `Expression`, or any type in `System.Linq.Expressions`
     * Copy path to clipboard ([#13](https://github.com/zspitz/ExpressionToString/issues/13))
     * Help
