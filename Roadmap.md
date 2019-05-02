@@ -9,7 +9,7 @@
 * Treeview: Copy path to node, with appropriate casts, so the node can be viewed in the Watch window
 * Treeview nodes context menu:
     * [Open a new window for the evaluated result of the node](https://github.com/zspitz/ExpressionToString/issues/49#issuecomment-473118804) , for nodes whose type is an `Expression`, or any type in `System.Linq.Expressions`
-    * Copy path to clipboard (#13)
+    * Copy path to clipboard (https://github.com/zspitz/ExpressionToString/issues/13)
     * Help
       * Property
       * Node type
