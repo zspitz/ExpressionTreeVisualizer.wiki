@@ -6,4 +6,6 @@
 
    ![Unblock](unblock.jpg)
 
-2. The visualizer is currently tested with Visual Studio 2017. It has also been reported to work with Visual Studio 2019 Preview 4, but only in the **Documents\Visual Studio 2017\Visualizers** folder (not the Visual Studio install path); and then only in a subfolder called **netstandard2.0**. This restriction will be lifted by the time Visual Studio 2019 RTM comes out.
+2. The releases page contains two versions of the visualizer DLL -- one built against VS 2019 and one built against VS 2017. Choose the one that matches your version of Visual Studio, along with the dependent DLL.
+
+3. Under VS 2019, it is possible to use the visualizer with .NET Core projects. You may need to put the visualizer in a subfolder called **netstandard2.0**, under the folder where you would normally have installed the visualizer. (This was to have been resolved by the time VS 2019 came out, but it appears to still be an issue.)
