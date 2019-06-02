@@ -1,9 +1,13 @@
-### Expression To String rendering library
+## Expression To String rendering library
 
 * [Additional formatters](https://github.com/zspitz/ExpressionToString/issues/38)
 * [Enable using extensible formatters](https://github.com/zspitz/ExpressionToString/issues/54)
 
-### Visualizer
+## C# formatter
+
+* [Insert parentheses when needed for order of operations](https://github.com/zspitz/ExpressionToString/issues/34)
+
+## Visualizer
 
 * [Treeview nodes context menu](https://github.com/zspitz/ExpressionToString/issues/63):
     * [Open a new window for the evaluated result of the node](https://github.com/zspitz/ExpressionToString/issues/49#issuecomment-473118804) , for nodes whose type is an `Expression`, or any type in `System.Linq.Expressions`
