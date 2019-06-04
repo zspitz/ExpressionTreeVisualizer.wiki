@@ -4,17 +4,17 @@
 
 ### Rendering library
 
-* Basic usage
-* Available formatters
+* [Overview](https://github.com/zspitz/ExpressionToString/wiki/String-rendering-library-overview)
 
 ### Visualizer
 
-* [Description of the UI](https://github.com/zspitz/ExpressionToString/wiki/Description-of-the-UI)
+* [Overview](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-overview)
+* [Treeview](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-treeview)
 * [Troubleshooting visualizer installation](https://github.com/zspitz/ExpressionToString/wiki/Troubleshooting-visualizer-installation)
 
 ### Project
 
-* Changelog
+* [Changelog](https://github.com/zspitz/ExpressionToString/wiki/Changelog)
 * [Roadmap](https://github.com/zspitz/ExpressionToString/wiki/Roadmap)
-* Project structure
-* Contributing
+* [Solution and projects structure](https://github.com/zspitz/ExpressionToString/wiki/Solution-structure)
+* [Contributing](https://github.com/zspitz/ExpressionToString/wiki/Contributing)
