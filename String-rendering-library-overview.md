@@ -82,7 +82,7 @@ There are currently three available formatters:
 
 ## Individual nodes represented in the final string
 
-The `.ToString` extension methods also have an overload that takes an `out Dictionary<string, (int start, int length)>`. Each key is the property path to an expression tree node from the root of the expression tree; the corresponding value is a tuple of the start and length of the substring in the final string. 
+The `.ToString` extension methods also have an overload that takes an `out Dictionary<string, (int start, int length)>`. Each key is the property path to an expression tree node from the root of the expression tree; the value is a tuple of the start and length of the corresponding substring.
 
 For example, you could write the following:
 
@@ -139,25 +139,27 @@ Body                                   p.LastName.StartsWith("A")
   */
   ```
 
-The following are rendered as literals, in each language:
+Literals are rendered as follows, depending on the value passed into the `language` parameter:
 
-| Type / value | Unspecified | `"C#"` | `"Visual Basic"` |
-| -- | -- | -- | --
-| `null` | &#9216; | `null` | `Nothing`
-| numeric types | ToString | ToString | ToString
-| System.Boolean | ToString | `true` / `false` | `True` / `False`
-| System.Char | | `true` / `false` | `True` / `False`
-| System.DateTime | | | `#1-1-1980#` (using ToString)
-| System.TimeSpan | | | `#1:1:1#` (using ToString)
-| System.String (no control characters) | `"abcd"`| `"abcd"` | `"abcd"`
-| System.String (with control characters) | `#String` | `"ab\ncd"` | `"ab`<br/>`cd"`
-| Enum values | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday`
-| 1-dimensional array| | `new[] { 1, "2" }` | `{ 1, "2" }`
-| System.Tuple, System.ValueTuple | `(1, "2")` | `(1, "2")` | `(1, "2")`
+| Type / value | `"C#"` | `"Visual Basic"` | Anything else |
+|--|--|--|--|
+| `null` | `null` | `Nothing` | &#9216; |
+| numeric types | ToString | ToString | ToString |
+| System.Boolean | `true` / `false` | `True` / `False` | ToString |
+| System.Char | `'a'` | `"a"C` | |
+| System.DateTime |  | `#1-1-1980#` (using ToString) |  |
+| System.TimeSpan |  | `#1:1:1#` (using ToString) | |
+| System.String (no control characters) | `"abcd"` | `"abcd"` | `"abcd"` |
+| System.String (with control characters) | `"ab\ncd"` | `"ab`<br/>`cd"` | |
+| Enum values | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` |
+| 1-dimensional array | `new[] { 1, "2" }` | `{ 1, "2" }` |  |
+| System.Tuple, System.ValueTuple | `(1, "2")` | `(1, "2")` |  `(1, "2")` |
 
-Certain types in the `System.Reflection` namespace also get special handling:
+If the object/value doesn't have a matching rendering it will display as `#<TypeName>` -- e.g. `#ArrayList` or `#Random`.
 
-| Type / value | C# | Visual Basic |
+Some types in the `System.Reflection` namespace are also rendered as follows:
+
+| Type / value |`"C#"` | `"Visual Basic"` |
 | -- | -- | --
 | Type | `typeof(string)` | `GetType(String)`
 | ByRef type | `typeof(string).MakeByRef()` | `GetType(String).MakeByRef()`
@@ -167,7 +169,7 @@ Certain types in the `System.Reflection` namespace also get special handling:
 | MethodInfo | `typeof(string).GetMethod("Clone")` | `GetType(String).GetMethod("Clone")` |
 | PropertyInfo | `typeof(string).GetProperty("Length")` | `GetType(String).GetProperty("Length")` |
 
-Finally, typenames are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in. In addition, generic types use the language-specific syntax -- `List<string> ` or `List<Date>` instead of ``List`1``.
+Finally, type names are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in. In addition, type names of generic types use the language-specific syntax -- `List<string>` or `List<Date>` instead of ``List`1``.
 
 ## Invalid constructs in the C# formatter
 
