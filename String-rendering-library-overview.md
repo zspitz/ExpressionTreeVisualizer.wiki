@@ -1,1 +1,178 @@
-Overview of string rendering library
+## Built-in .NET expression tree representations -- `.ToString()` and `DebugView`
+
+Given an expression tree:
+
+```csharp
+Expression<Func<Person, bool>> expr = p =>
+    p.DOB.DayOfWeek == DayOfWeek.Tuesday;
+```
+
+.NET provides a mechanism for representing an expression tree as a string, using the built-in `.ToString`:
+
+```csharp
+Console.WriteLine(expr);
+/*
+    p => (Convert(p.DOB.DayOfWeek) == 2)
+*/
+```
+
+However, the generated string has a number of limitations:
+
+* conversions (`Convert(...)` vs `(int)...`), 
+* type names use the `Type.Name` property (``List`1`` vs `List<string>`), 
+* closed-over variables are rendered as members of a hidden class: (`value(sampleCode.Program+<>c__DisplayClass0_0).i` vs `i`).
+* only C#-style
+
+There is also the [`DebugView`  property](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/expression-trees/debugging-expression-trees-in-visual-studio), available only while debugging, which uses a special syntax to represent more of the expression tree's information:
+
+  ```text
+  .Lambda #Lambda1<System.Func`2[sampleCode.Person,System.Boolean]>(sampleCode.Person $p) {
+    (System.Int32)($p.DOB).DayOfWeek == 2
+  }
+  ```
+
+but the additional information is not always necessary, and can make it even harder to read.
+
+## `.ToString` extension methods
+
+The string rendering library is implemented as a set of `.ToString` extension methods on the various types used in expression trees -- `Expression`, `CatchBlock` etc.. You pass in the formatter name to use when rendering the string (and optionally the language for rendering literals and type names; see below).
+
+There are currently three available formatters:
+
+* `C#` -- C#-style psuedocode
+
+  ```csharp
+  Console.WriteLine(expr.ToString("C#"));
+  /*
+      (Person p) => (int)p.DOB.DayOfWeek == 2
+  */
+  ```
+
+* `Visual Basic` -- Visual Basic -style pseudocode
+
+  ```csharp
+  Console.WriteLine(expr.ToString("Visual Basic"));
+  /*
+      (Person p) => (int)p.DOB.DayOfWeek == 2
+  */
+  ```
+
+* `Factory methods` -- factory method calls used to generate the expression:
+
+  ```csharp
+  Console.WriteLine(expr.ToString("Factory methods"));
+  /*
+      // using static System.Linq.Expressions.Expression
+
+      Lambda(
+          Call(
+              MakeMemberAccess(p,
+                  typeof(Person).GetProperty("LastName")
+              ),
+              typeof(string).GetMethod("StartsWith"),
+              Constant("A")
+          ),
+          var p = Parameter(
+              typeof(Person),
+              "p"
+          )
+      ) 
+  */
+  ```
+
+## Individual nodes represented in the final string
+
+The `.ToString` extension methods also have an overload that takes an `out Dictionary<string, (int start, int length)>`. Each key is the property path to an expression tree node from the root of the expression tree; the corresponding value is a tuple of the start and length of the substring in the final string. 
+
+For example, you could write the following:
+
+```csharp
+string s = expr.ToString("C#", out Dictionary<string, (int start, int length)> pathSpans);
+var firstColumnAlignment = -25;
+Console.WriteLine($"{"Path", firstColumnAlignment}");
+Console.WriteLine(new string('-', 60));
+foreach (var kvp in pathSpans) {
+    var path = kvp.Key;
+    var (start, length) = kvp.Value;
+    Console.WriteLine(
+        $"{path,firstColumnAlignment}{new string(' ', start)}{s.Substring(start, length)}"
+    );
+}
+```
+
+which would print:
+
+```text
+Path                     Substring
+-----------------------------------------------------------------
+Parameters[0]             Person p
+Body.Object.Expression                 p
+Body.Object                            p.LastName
+Body.Arguments[0]                                            "A"
+Body                                   p.LastName.StartsWith("A")
+                         (Person p) => p.LastName.StartsWith("A")
+
+```
+
+## The `language` parameter
+
+  When using the factory methods formatter, you can also specify the language for rendering literals, type names and other code constructs as `C#` (the default) or `Visual Basic`:
+
+  ```csharp
+  Console.WriteLine(expr.ToString("Factory methods", "Visual Basic"));
+  /*
+      ' Imports System.Linq.Expressions.Expression
+
+      Lambda(
+          Call(
+              MakeMemberAccess(p,
+                  GetType(Person).GetProperty("LastName")
+              ),
+              GetType(String).GetMethod("StartsWith"),
+              Constant("A")
+          ),
+          Dim p = Parameter(
+              GetType(Person),
+              "p"
+          )
+      )
+  */
+  ```
+
+The following are rendered as literals, in each language:
+
+| Type / value | Unspecified | `"C#"` | `"Visual Basic"` |
+| -- | -- | -- | --
+| `null` | &#9216; | `null` | `Nothing`
+| numeric types | ToString | ToString | ToString
+| System.Boolean | ToString | `true` / `false` | `True` / `False`
+| System.Char | | `true` / `false` | `True` / `False`
+| System.DateTime | | | `#1-1-1980#` (using ToString)
+| System.TimeSpan | | | `#1:1:1#` (using ToString)
+| System.String (no control characters) | `"abcd"`| `"abcd"` | `"abcd"`
+| System.String (with control characters) | `#String` | `"ab\ncd"` | `"ab`<br/>`cd"`
+| Enum values | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday`
+| 1-dimensional array| | `new[] { 1, "2" }` | `{ 1, "2" }`
+| System.Tuple, System.ValueTuple | `(1, "2")` | `(1, "2")` | `(1, "2")`
+
+Certain types in the `System.Reflection` namespace also get special handling:
+
+| Type / value | C# | Visual Basic |
+| -- | -- | --
+| Type | `typeof(string)` | `GetType(String)`
+| ByRef type | `typeof(string).MakeByRef()` | `GetType(String).MakeByRef()`
+| ConstructorInfo | `typeof(Timer).GetConstructor()` | `GetType(Timer).GetConstructor()`
+| EventInfo | `typeof(Timer).GetEvent("Elapsed")` | `GetType(String).GetEvent("Elapsed")` |
+| FieldInfo | `typeof(string).GetField("m_stringLength")` | `GetType(String).GetField("m_stringLength")` |
+| MethodInfo | `typeof(string).GetMethod("Clone")` | `GetType(String).GetMethod("Clone")` |
+| PropertyInfo | `typeof(string).GetProperty("Length")` | `GetType(String).GetProperty("Length")` |
+
+Finally, typenames are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in. In addition, generic types use the language-specific syntax -- `List<string> ` or `List<Date>` instead of ``List`1``.
+
+## Invalid constructs in the C# formatter
+
+TODO
+
+## Invalid constructs in the Visual Basic formatter
+
+TODO
