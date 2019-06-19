@@ -172,33 +172,3 @@ Some types in the `System.Reflection` namespace are also rendered as follows:
 (Note that there is no attempt to find the appropriate overload for methods or constructors.)
 
 Finally, type names are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in. In addition, type names of generic types use the language-specific syntax -- `List<string>` or `List<Date>` instead of ``List`1``.
-
-## Rendering `BlockExpression`s in the C# formatter
-
-`BlockExpression` allows putting multiple expressions where previously only a single expression would have been allowed. This allows writing 
-// blocks within inline expressions
-() => (
-    true,
-    true
-) ? true : false
-
-// blocks within test clauses
-if (
-    true,
-    true
-) {
-    Console.WriteLine(true);
-}
-
-// blocks directly within syntactic blocks
-if (true) {
-    Console.WriteLine(true);
-    Console.WriteLine(true);
-}
-
-// nested blocks are only rendered if the inner block introduces new variables 
-TODO
-
-## Rendering `BlockExpression`s in the Visual Basic formatter
-
-TODO
