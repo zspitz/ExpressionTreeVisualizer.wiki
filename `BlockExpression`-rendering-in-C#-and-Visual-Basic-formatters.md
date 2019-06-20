@@ -1,4 +1,4 @@
-`BlockExpression` allows putting multiple expressions where previously only a single expression would have been allowed. This allows writing expressions that correspond to code like the following:
+`BlockExpression` allows putting multiple expressions where previously only a single expression would have been allowed. This allows constructing expression trees with multiple statements, like the following:
 
 ```csharp
 if (DateTime.Now.Hour < 18) {
@@ -10,13 +10,46 @@ if (DateTime.Now.Hour < 18) {
 }
 ```
 
-TODO fill in expression here
+via factory methods:
 
-Since `BlockExpression` is an expression like any other, it could theoretically be put in places where the language doesn't allow it, such as in the test of an `if...else` block:
+```csharp
+var writeline = typeof(Console).GetMethods().Single(x => {
+    if (x.Name != "WriteLine") { return false; }
+    var parameters = x.GetParameters();
+    return parameters.Length == 1 && parameters[0].ParameterType == typeof(string);
+});
+Expression expr = IfThenElse(
+    LessThanOrEqual(
+        Property(
+            Property(null, typeof(DateTime).GetProperty("Now")),
+            "Hour"
+        ),
+        Constant(18)
+    ),
+    // the following two Block calls each produce a BlockExpression
+    Block(
+        Call(writeline, Constant("Good day!")),
+        Call(writeline, Constant("Have a nice day!"))
+    ),
+    Block(
+        Call(writeline, Constant("Good night!")),
+        Call(writeline, Constant("Have a nice night!"))
+    )
+);
+```
 
-TODO construct expression with BlockExpression in invalid location
+Since `BlockExpression` is an expression like any other, it could theoretically be put in places where C# And VB.NET don't allow it, such as in the test of an `if...else` block:
 
-Rendering such expressions is a bit of a challenge.
+```text
+if ({
+    true;
+    true;
+}) {
+    Console.WriteLine(true);
+}
+```
+
+The following sections describe how `BlockExpression` is rendered in the C# and Visual Basic formatters.
 
 ## Rendering `BlockExpression`s in the C# formatter
 
@@ -109,7 +142,7 @@ Console.WriteLine(expr.ToString("C#"));
 */
 ```
 
-## Rendering `BlockExpression`s in the Visual Basic formatter
+## Rendering `BlockExpression` in the Visual Basic formatter
 
 For syntactic structures which expect a block of statements, the `BlockExpression` is rendered only as its individual statements:
  
