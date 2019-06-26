@@ -24,7 +24,7 @@ Test (and test-related) projects:
 | Project | Description | Type | Contains | Depends on |
 | -- | -- | -- | -- | -- |
 | Tests.Common | Base class supplying test expressions | .NET Core xUnit test project | `CompilerGeneratedBase`<br/>`ConstructedBase` | Shared
-| Tests.Common.VB | Base class supplying VB.NET compiler-generated test expressions | .NET Core xUnit test project | `VBCompilerGeneratedBase` |
+| Tests.Common.VB | VB.NET compiler-generated test expressions | .NET Core xUnit test project | `VBCompilerGeneratedBase` |
 | Tests.DotNetCore | Rendering library tests<br/>Format string parsing tests<br/>Literal rendering tests | .NET Core xUnit test project | | Tests.Common<br/>Tests.Common.VB |
 | Tests.Visualizer | `VisualizerData` tests | .NET Framework | | Visualizer.Shared<br/>Tests.Common<br/>Tests.Common.VB |
 | Tests.DataGenerator | Generates initial test data for a given formatter | .NET Core | | Tests.Common<br/>Tests.Common.VB |
