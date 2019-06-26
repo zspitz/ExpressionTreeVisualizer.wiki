@@ -10,7 +10,6 @@
 ### Visualizer
 
 * [Overview](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-overview)
-* [Selection syncing](https://github.com/zspitz/ExpressionToString/wiki/Selection-syncing)
 * [Treeview](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-treeview)
 * [Troubleshooting visualizer installation](https://github.com/zspitz/ExpressionToString/wiki/Troubleshooting-visualizer-installation)
 
