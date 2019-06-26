@@ -19,9 +19,10 @@ Projects which describe various deployments:
 | Visualizer.2017 | Builds the visualizer against VS 2017 | .NET Framework class library | Visualizer.Shared<br/>Shared
 | Visualizer.2019 | Builds the visualizer against VS 2019 | .NET Framework class library | Visualizer.Shared<br/>Shared
 
-Test (and test-related)  projects
+Test (and test-related) projects:
+
 | Project | Description | Type | Contains | Depends on |
-| -- | -- | -- | -- | -- | -- |
+| -- | -- | -- | -- | -- |
 | Tests.Common | Base class supplying test expressions | .NET Core xUnit test project | `CompilerGeneratedBase`<br/>`ConstructedBase` | Shared
 | Tests.Common.VB | Base class supplying VB.NET compiler-generated test expressions | .NET Core xUnit test project | `VBCompilerGeneratedBase` |
 | Tests.DotNetCore | Rendering library tests<br/>Format string parsing tests<br/>Literal rendering tests | .NET Core xUnit test project | | Tests.Common<br/>Tests.Common.VB |
