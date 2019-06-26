@@ -20,7 +20,7 @@ The following properties are shown for each node:
 | Description | In highlighted example | Applies to |
 | -- | -- | -- |
 | Path from parent node | `Left -` | Every node |
-| Node type | `MemberAccess` | `ConstantExpression`<br />`DefaultExpression`<br />closed-over variables |
-| `System.Type` of expression | `(int)` | `Expression` and subtypes<br/>`CallSiteBinder` and subtypes |
-| Name | `firstVariable` | `ParameterExpression` if it has one<br>`MemberExpression`<br>`MethodCallExpression`<br>`LambdaExpression` if it has one<br>`MemberBinding`  -- bound member's name |
-| Value of the expression, as a literal | `= 5` | `ConstantExpression`<br/>`DefaultExpression`<br/>closed-over variables |
+| Node type | `MemberAccess` | `ConstantExpression`,<br />`DefaultExpression`,<br />closed-over variables |
+| `System.Type` of expression | `(int)` | `Expression` and subtypes,<br/>`CallSiteBinder` and subtypes |
+| Name | `firstVariable` | `ParameterExpression` if it has one,<br>`MemberExpression`,<br>`MethodCallExpression`<br>`LambdaExpression` if it has one,<br>`MemberBinding`  -- bound member's name |
+| Value of the expression, as a literal | `= 5` | `ConstantExpression`,<br/>`DefaultExpression`,<br/>closed-over variables |
