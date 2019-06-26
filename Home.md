@@ -21,4 +21,4 @@ This project consists of:
 
   ![Screenshot](home-screenshot.png)
 
-See the wiki pages for the [string library](https://github.com/zspitz/ExpressionToString/wiki/String-rendering-library-overview), and for the [visualizer](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-overview) for more information.
+See the [string library](https://github.com/zspitz/ExpressionToString/wiki/String-rendering-library-overview), and [visualizer](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-overview) wiki pages for more information.
