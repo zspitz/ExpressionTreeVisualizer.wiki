@@ -30,7 +30,7 @@ This value can be changed from the **Expression** field on the visualizer.
 
 Each node can have a number of links to [docs.microsoft.com](https://docs.microsoft.com).
 
-| Name | Description | Example | Example URL |
+| Name | Description | Example | 
 | -- | -- | -- | -- |
 | **Property**| The property of the parent node which gets to this node | [**BinaryExpression.Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left?) |
 | **Node type** | `Expression.NodeType` for `Expression`<br/>`MemberBinding.BindingType` for `MemberBinding`<br />`GotoExpression.Kind` for `GotoExpression` (#77) | [**ExpressionType.MemberAccess**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.ExpressionType#System_Linq_Expressions_ExpressionType_MemberAccess) |

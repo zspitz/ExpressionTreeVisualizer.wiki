@@ -10,7 +10,7 @@ The UI consists of the following parts:
     * Constant values
     * Default values of the specified type
 4. [Settings](#settings)
-5. Debugged expression, used by the [**Copy watch expression**](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-treeview) command 
+5. Debugged expression, used by the [**Copy watch expression**](https://github.com/zspitz/ExpressionToString/wiki/Context-menu#copy-watch-expression) command 
 
 ## End nodes
 

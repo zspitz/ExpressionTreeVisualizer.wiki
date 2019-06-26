@@ -18,7 +18,7 @@ Given the following node:
 The following properties are shown for each node:
 
 | Description | In highlighted example | Applies to |
-| -- | -- | -- | -- |
+| -- | -- | -- |
 | Path from parent node | `Left -` | Every node |
 | Node type | `MemberAccess` | `ConstantExpression`<br />`DefaultExpression`<br />closed-over variables |
 | `System.Type` of expression | `(int)` | `Expression` and subtypes<br/>`CallSiteBinder` and subtypes |
