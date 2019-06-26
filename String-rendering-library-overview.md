@@ -171,7 +171,7 @@ Some types in the `System.Reflection` namespace are also rendered as follows:
 
 (Note that there is no attempt to find the appropriate overload for methods or constructors.)
 
-Finally, type names are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in. In addition, type names of generic types use the language-specific syntax -- `List<string>` or `List<Date>` instead of ``List`1``.
+Finally, type names are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in. In addition, type names of generic types use the language-specific syntax -- `List<string>` or `List(Of Date)` instead of ``List`1``.
 
 ## Types rendered by the string library
 

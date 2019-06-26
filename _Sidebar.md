@@ -19,4 +19,4 @@
 * [Changelog](https://github.com/zspitz/ExpressionToString/wiki/Changelog)
 * [Roadmap](https://github.com/zspitz/ExpressionToString/wiki/Roadmap)
 * [Solution and projects structure](https://github.com/zspitz/ExpressionToString/wiki/Solution-structure)
-* [Contributing](https://github.com/zspitz/ExpressionToString/wiki/Contributing)
+* [Contributing](https://github.com/zspitz/ExpressionToString/blob/master/CONTRIBUTING.md)
