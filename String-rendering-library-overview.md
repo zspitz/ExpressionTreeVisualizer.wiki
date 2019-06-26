@@ -180,4 +180,4 @@ Finally, type names are rendered using language-specific keywords: e.g. `int` in
 * [`ElementInit`](https://docs.microsoft.com/dotnet/api/system.linq.expressions.elementinit)
 * [`SwitchCase`](https://docs.microsoft.com/dotnet/api/system.linq.expressions.switchcase)
 * [`CatchBlock`](https://docs.microsoft.com/dotnet/api/system.linq.expressions.catchblock)
-* [`LabelTarget`](https://docs.microsoft.com/dotnet/api/system.linq.expressions.labeltarget)
+* [`LabelTarget`](https://docs.microsoft.com/dotnet/api/system.linq.expressions.labeltarget) (may be removed in a future version -- [#66](https://github.com/zspitz/ExpressionToString/issues/66))
