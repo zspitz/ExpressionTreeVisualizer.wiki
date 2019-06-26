@@ -1,10 +1,42 @@
-## Visualizer
+![Treeview parts](treeview-parts.png)
 
-The visualizer shows the various objects that make up the expression tree, in a treeview control:
+The UI consists of the following parts:
 
-![Expression tree with a loop, a label, and a condition](generating-dynamic-methods-with-expression-trees-in-visual-studio-2010.png)
+1. [Treeview showing the structure of the expression tree](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-treeview)
+2. Source code representation of the tree, using the [string rendering library](https://github.com/zspitz/ExpressionToString/wiki/String-rendering-library-overview)
+3. End nodes -- expressions that aren't composed of other expressions:
+    * Parameters of lambda expressions
+    * Closed-over variables from an outside scope
+    * Constant values
+    * Default values of the specified type
+4. [Settings](#settings)
+5. Debugged expression, used by the [**Copy watch expression**](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-treeview) command 
 
-The emphasis is on displaying the structure of the expression tree:
+## End nodes
 
-* Not every property becomes a child node; only specific types which are part of the expression tree's structure, such as `Expression` and `CaseBlock`
-* Properties which return collections -- `LambdaExpression.Parameters`, `Block.RuntimeVariables` -- are not rrendered as child nodes. Instead, the individual elements of the collections are rendered as child nodes -- `Lambda -> Parameters[0]` instead of `Lambda -> Parameters -> [0]`
+Each end node type has various properties, but not all properties are relevant to all end node types, e.g. parameters don't have a value, because the value is passed into the function call:
+
+| Name | Description | Parameters | Closed-over variables | Constants | Defaults |
+| --- | --- | --- | --- | --- | ---
+| **Name** | | y | y | | |
+| **Type** | The node's `System.Type` | y | y | y | y |
+| **Value** | | | y | y | y |
+| **Closure** | The name of the variable's scope | | y | |
+
+Note that even though closed-over variables are technically member-access expressions on a compiler-generated hidden class instance, it's more useful to treat them as end nodes.
+
+## Settings
+
+Click the gear:
+
+![Gear button](gear.png)
+
+ to open the settings popup:
+
+![Settings popup](settings.png)
+
+The **Formatter** and **Language** settings correspond to the [`formatter`](https://github.com/zspitz/ExpressionToString/wiki/String-rendering-library-overview#tostring-extension-methods) and [`language`](https://github.com/zspitz/ExpressionToString/wiki/String-rendering-library-overview#the-language-parameter) parameters used by the string rendering library.
+
+Note that the **Language** setting also affects how types and literals are shown in the rest of the visualizer, e.g. (`int` vs. `Integer`, and `true` vs. `True`):
+
+![Language setting affects other parts of the tree](language-parameter.png)
