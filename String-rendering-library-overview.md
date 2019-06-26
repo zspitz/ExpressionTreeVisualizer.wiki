@@ -53,7 +53,7 @@ There are currently three available formatters:
   ```csharp
   Console.WriteLine(expr.ToString("Visual Basic"));
   /*
-      (Person p) => (int)p.DOB.DayOfWeek == 2
+      Function(p As Person) CInt(p.DOB.DayOfWeek) = 2
   */
   ```
 
