@@ -1,43 +1,44 @@
 > An _expression_ is a sequence of one or more operands and zero or more operators that can be evaluated to a single value, object, method, or namespace. ([C# Programming Guide](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/expressions))
 
-.NET _expression trees_ are objects that represent various expressions (or statements) that can be used in code. For example, consider the following expression:
+.NET _expression trees_ are objects that represent various expressions (or statements), and that you can use in code. For example, consider the following expression:
 
 ```csharp
-x + y
+x + 17
 ```
 
 This can be broken down into parts:
 
 * addition
-* of the value of parameter/variable `x`
-* and the value of parameter/variable `y`
+  * of the value of parameter/variable `x`
+  * and the value of parameter/variable `y`
 
-A data structure with the same information can be constructed using the types in the `System.Linq.Expressions` namespace:
+You can construct a data structure with the same information using the types in the [**System.Linq.Expressions**](https://docs.microsoft.com/dotnet/api/system.linq.expressions) namespace:
 
-* `BinaryExpression`, with a `NodeType` of `ExpressionType.Add`
-* whose `Left` property points to a `ParameterExpression` , with a `Name` of `"x"`
-* and whose `Right` property points to a `ParameterExpression` , with a `Name` of `"y"`
+* [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance, with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**ExpressionType.Add**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Add)
+  * whose [**Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left) property points to a [**ParameterExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression) instance, with a [**Name**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression.name) of `"x"`
+  * and whose [**Right**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression.right) property points to a [**ConstantExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression)  instance, with a [**Value**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression.value) of `17`
 
-Expressions can be composed of other expressions:
+Expressions in code can be made up of other expressions:
 
 ```csharp
-(x + y) * 5
+ (x + 17) * 5
+ |------|  |-|       inner expressions
+|------------|       outer expression
 ```
 
-resulting in a tree; hence the term **expression tree**.
+resulting in a tree of expressions, or an **expression tree**.
 
-Similarly, the corresponding data structure can also be composed of other such data structures:
+Similarly, the data structure we're describing can also be composed of other such data structures:
 
-* `BinaryExpression`, with a `NodeType` of `ExpressionType.Multiply`
-  * whose `Right` property contains a `ConstantExpression` with a `Value` of `5`
-  * and whose `Left` property contains a `BinaryExpression`, with a `NodeType` of `ExpressionType.Add`
-    * whose `Left` property contains a `ParameterExpression` , with a `Name` of `"x"`
-    * and whose `Right` property contains `ParameterExpression` , with a `Name` of `"y"`
-  
+* [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance, with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**ExpressionType.Multiply**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Multiply)
+  * whose [**Right**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression.right) property points to a [**ConstantExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression) instance with a [**Value**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression.value) of `5`
+  * and whose [**Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left) property contains a [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**ExpressionType.Add**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Add)
+    * whose [**Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left) property points to a [**ParameterExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression) instance, with a [**Name**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression.name) of `"x"`
+    * and whose [**Right**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression.right) property points to a [**ConstantExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression)  instance, with a [**Value**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression.value) of `17`
 
 ## Generating expression trees with the Roslyn compiler
 
-There are two ways to generate expression trees. The simple way is to have the compiler generate them for you, by using expression lambdas anywhere an `Expression<TDelegate>` is expected. For example:
+You can generate expression trees in two ways. The simple way is to have the compiler generate them for you, by using expression lambdas anywhere an [`Expression<TDelegate>`](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression-1) is expected. For example:
 
 * Assigning to a variable of type `Expression<TDelegate>`:
 
@@ -47,11 +48,11 @@ There are two ways to generate expression trees. The simple way is to have the c
 
 * passing in as an argument to a method which expects `Expression<TDelegate>`.
 
-This method of generating expression trrees has a few limitations:
+This method of generating expression trees has a few limitations:
 
-* Only `LambdaExpressions` can be created (although the `LambdaExpression` can wrap other expressions).
-* Lambda expressions (which can contain expressions, statements or code blocks) have [a number of limitations](https://docs.microsoft.com/en-us/dotnet/csharp/lambda-expressions#variable-scope-in-lambda-expressions).
-* Expression lambdas (lambda expressions when used for expression trees) have a number of additional limitations; for example:
+* Only instances of `LambdaExpressions` can be created (although the `LambdaExpression` can wrap other expressions).
+* The [Lambda expression](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions) syntax (both [expression lambdas](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions#expression-lambdas) and [statement lambdas](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions#statement-lambdas)) have [a number of limitations](https://docs.microsoft.com/en-us/dotnet/csharp/lambda-expressions#variable-scope-in-lambda-expressions).
+* [Expression lambdas](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions#expression-lambdas) -- lambda expressions which only contain an expression, not a block or a statement -- have a number of additional limitations:
   * no statements, only expressions (you can't put an `if` block inside an expression lambda)
   * no `dynamic`
   * no null-propagation operator
@@ -85,13 +86,13 @@ string iToString = lambdaExpression.Compile().DynamicInvoke(17) as string;
 
 ## Mapping code to another API with expression trees
 
-The original scenario for which expression trees were designed, is to map C# or VB.NET code into a different API. The classic example of this is generating an SQL statement:
+Expression trees were originally designed to enable mapping C# or VB.NET code into a different API. The classic example of this is generating an SQL statement:
 
 ```sql
 SELECT * FROM Persons WHERE Persons.LastName LIKE N'D%'
 ```
 
-from C# code like the following:
+from C# code:
 
 ```csharp
 IQueryable<Person> personSource = ... ;
@@ -105,14 +106,14 @@ Dim personSource As IQueryable(Of Person) = ...
 Dim qry = personQuery.Where(Function(x) x.LastName.StartsWith("D))
 ```
 
-How does this work? Overload resolution selects the `Queryable.Where` extension method (instead of the `Enumerable.Where` extension method), which takes an expression as the argument. The compiler converts the lambda syntax to an expression tree; something like the following:
+How does this work? Overload resolution prefers the `Queryable.Where` extension method, which takes an expression as the argument; over `Enumerable.Where` which only takes a delegate. The compiler converts the lambda syntax to an expression tree; something like the following:
 
 **Lambda**  
 &nbsp;&nbsp;&nbsp;&nbsp;Parameters -- **Parameter** (x, of type `Person`)  
 &nbsp;&nbsp;&nbsp;&nbsp;Body -- **Call** (StartsWith)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arguments -- **Constant** ("D")  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Object -- **MemberAccess** (LastName)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instance -- **Parameter** (x)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instance -- **Parameter** (x)
 
 A LINQ database provider (such as Entity Framework, LINQ2SQL, NHibernate) can take such an expression tree and map the different parts into the `WHERE` clause of the above SQL statement:
 
@@ -125,15 +126,26 @@ It is thus possible to control external APIs from C# or VB.NET code, for example
 
 * creating web requests
 * configuring columns in a grid view
-* extract a `MethodInfo` from actual code, instead of using reflection
+* extract a `MethodInfo` or `MemberInfo` from actual code, instead of using reflection:
+
+  ```csharp
+  public static MethodInfo GetMethod(Expression<Action> expr) =>
+      (expr as MethodCallExpression).Method;
+
+  // ...
+
+  // returns the specific overload of WriteLine that takes a double
+  MethodInfo writeLineDouble = GetMethod(() => Console.WriteLine(5.0));
+  ```
 
 with the added bonus that the compiler can enforce type safety on the parts of the expression tree, and the IDE can show available members using Intellisense.
 
-## Generating dynamic executable code with statements at runtime
+## Generating executable code with statements at runtime
 
-In .NET 4.0, the expression tree API was extended to allow for statements, not just expressions. This expands the possibilities of dynamic execution.
+In .NET 4.0, the expression tree API was extended to allow for statements, not just expressions; allowing a wider range of code structures to be described by expression trees.
 
 For example, consider the following C# code:
+
 ```csharp
 var hour = DateTime.Now.Hour;
 string msg;
@@ -144,7 +156,9 @@ if (hour >= 6 && hour <= 18) {
 }
 Console.WriteLine(msg);
 ```
-We can construct the same code using the expression tree API:
+
+We can construct similar same using the expression tree API:
+
 ```csharp
 // using static System.Linq.Expressions.Expression
 
@@ -191,13 +205,16 @@ var block = Block(
     )
 );
 ```
+
 and create a delegate instance out of it:
+
 ```csharp
 Expression<Action> expr = Lambda<Action>(block);
 Action action = expr.Compile();
 ```
+
 which we can then invoke, like any other delegate instance:
+
 ```csharp
 action.Invoke();
 ```
-This is admittedly a very roundabout way of doing something that could easily be done in plain C# code, but that is only because we know the types at design time. The code would look virtually the same if all we had was the runtime type of some arbitrary property; but  we could still write something that responded to the available runtime type. For example, you could write a different addition method for each numeric type.
