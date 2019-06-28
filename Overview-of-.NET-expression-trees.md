@@ -14,7 +14,7 @@ This can be broken down into parts:
 
 You can construct a data structure with the same information using the types in the [**System.Linq.Expressions**](https://docs.microsoft.com/dotnet/api/system.linq.expressions) namespace:
 
-* [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance, with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**ExpressionType.Add**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Add)
+* [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance, with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**Add**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Add)
   * whose [**Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left) property points to a [**ParameterExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression) instance, with a [**Name**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression.name) of `"x"`
   * and whose [**Right**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression.right) property points to a [**ConstantExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression)  instance, with a [**Value**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression.value) of `17`
 
@@ -28,11 +28,11 @@ Expressions in code can be made up of other expressions:
 
 resulting in a tree of expressions, or an **expression tree**.
 
-Similarly, the data structure we're describing can also be composed of other such data structures:
+The data structure we're describing can also be composed of other such data structures:
 
-* [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance, with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**ExpressionType.Multiply**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Multiply)
+* [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance, with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**Multiply**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Multiply)
   * whose [**Right**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression.right) property points to a [**ConstantExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression) instance with a [**Value**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression.value) of `5`
-  * and whose [**Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left) property contains a [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**ExpressionType.Add**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Add)
+  * and whose [**Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left) property contains a [**BinaryExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression) instance with a [**NodeType**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expression.nodetype) of [**Add**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.expressiontype#System_Linq_Expressions_ExpressionType_Add)
     * whose [**Left**](https://docs.microsoft.com/dotnet/api/System.Linq.Expressions.BinaryExpression.Left) property points to a [**ParameterExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression) instance, with a [**Name**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.parameterexpression.name) of `"x"`
     * and whose [**Right**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.binaryexpression.right) property points to a [**ConstantExpression**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression)  instance, with a [**Value**](https://docs.microsoft.com/dotnet/api/system.linq.expressions.constantexpression.value) of `17`
 
@@ -73,7 +73,7 @@ Expression expr = Call(
 // The above is the equivalent of `i.ToString()`, where `i` is of type `int`
 ```
 
-Building expression trees in this manner usually involves a fair amount of reflection (see the example above), and multiple calls to the facotry methods. However, this opens the door to dynamically writing executable code at runtime, by wrapping with a call to [`Expression.Lambda`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.expression.lambda) and compiling the resulting expression:
+Building expression trees in this manner usually involves a fair amount of reflection (see the example above), and multiple calls to the factory methods. However, this opens the door to dynamically writing executable code at runtime, by wrapping with a call to [`Expression.Lambda`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.expression.lambda) and compiling the resulting expression:
 
 ```csharp
 var lambdaExpression = Lambda(
