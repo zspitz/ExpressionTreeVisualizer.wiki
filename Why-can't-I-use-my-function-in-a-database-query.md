@@ -5,10 +5,11 @@ Anyone using EF or some other ORM to query a database inevitably runs into this 
 Let's say I have a `Person` class:
 
 ```vb
-Public Class Person
-    Public LastName As String
-    Public FirstName As String
-    Public DateOfBirth As Date
+Class Person
+    Property Id As Integer
+    Property LastName As String
+    Property FirstName As String
+    Property DateOfBirth As Date
 End Class
 ```
 
@@ -16,8 +17,11 @@ and I want to write a query against the database, using a DB context, which retu
 
 ```vb
 Class MyDbContext
-    Inherits DbContext ' Entity Framework class
-    Persons As DbSet(Of Person)
+    Inherits DbContext
+    Property Persons As DbSet(Of Person)
+    Protected Overrides Sub OnConfiguring(optionsBuilder As DbContextOptionsBuilder)
+        optionsBuilder.UseSqlite("DataSource=People.db")
+    End Sub
 End Class
 
 Dim ctx = New MyDbContext

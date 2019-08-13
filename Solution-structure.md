@@ -28,3 +28,14 @@ Test (and test-related) projects:
 | Tests.DotNetCore | Rendering library tests<br/>Format string parsing tests<br/>Literal rendering tests | .NET Core xUnit test project | | Tests.Common<br/>Tests.Common.VB |
 | Tests.Visualizer | `VisualizerData` tests | .NET Framework | | Visualizer.Shared<br/>Tests.Common<br/>Tests.Common.VB |
 | Tests.DataGenerator | Generates initial test data for a given formatter | .NET Core | | Tests.Common<br/>Tests.Common.VB |
+
+Namespaces across the solution:
+
+| Namespace | Description |
+| --- | --- |
+| `ExpressionToString` | Exposes the extension methods |
+| `ExpressionToString.Util` | Utility functions, including utility extension methods |
+| `ExpressionToString.Tests` | Tests of the string rendering library |
+| `ExpressionToString.Tests.Objects` | Expression (and related) objects used in tests |
+| `ExpressionToString.Tests.Visualizer` | Tests of the `VisualizerData` class |
+| `ExpressionToString.Visualizer`<br>`ExpressionToString.Visualizer.Util` | Visualizer code and utility functions |

@@ -44,7 +44,7 @@ There are currently three available formatters:
   ```csharp
   Console.WriteLine(expr.ToString("C#"));
   /*
-      (Person p) => (int)p.DOB.DayOfWeek == 2
+    (Person p) => (int)p.DOB.DayOfWeek == 2
   */
   ```
 
@@ -53,7 +53,7 @@ There are currently three available formatters:
   ```csharp
   Console.WriteLine(expr.ToString("Visual Basic"));
   /*
-      Function(p As Person) CInt(p.DOB.DayOfWeek) = 2
+    Function(p As Person) CInt(p.DOB.DayOfWeek) = 2
   */
   ```
 
@@ -62,22 +62,67 @@ There are currently three available formatters:
   ```csharp
   Console.WriteLine(expr.ToString("Factory methods"));
   /*
-      // using static System.Linq.Expressions.Expression
+    // using static System.Linq.Expressions.Expression
 
-      Lambda(
-          Call(
-              MakeMemberAccess(p,
-                  typeof(Person).GetProperty("LastName")
-              ),
-              typeof(string).GetMethod("StartsWith"),
-              Constant("A")
-          ),
-          var p = Parameter(
-              typeof(Person),
-              "p"
-          )
-      ) 
+    Lambda(
+        Call(
+            MakeMemberAccess(p,
+                typeof(Person).GetProperty("LastName")
+            ),
+            typeof(string).GetMethod("StartsWith"),
+            Constant("A")
+        ),
+        var p = Parameter(
+            typeof(Person),
+            "p"
+        )
+    )
   */
+  ```
+
+* `Object notation` -- describes objects and collections using initializer syntax:
+
+  ```csharp
+  Console.WriteLine(expr.ToString("Factory methods"));
+  /*
+    new Expression<Func<Person, bool>> {
+        NodeType = ExpressionType.Lambda,
+        Type = typeof(Func<Person, bool>),
+        Parameters = new ReadOnlyCollection<ParameterExpression> {
+            new ParameterExpression {
+                Type = typeof(Person),
+                IsByRef = false,
+                Name = "p"
+            }
+        },
+        Body = new BinaryExpression {
+            NodeType = ExpressionType.Equal,
+            Type = typeof(bool),
+            Left = new UnaryExpression {
+                NodeType = ExpressionType.Convert,
+                Type = typeof(int),
+                Operand = new MemberExpression {
+                    Type = typeof(DayOfWeek),
+                    Expression = new MemberExpression {
+                        Type = typeof(DateTime),
+                        Expression = new ParameterExpression {
+                            Type = typeof(Person),
+                            IsByRef = false,
+                            Name = "p"
+                        },
+                        Member = typeof(Person).GetProperty("DOB")
+                    },
+                    Member = typeof(DateTime).GetProperty("DayOfWeek")
+                }
+            },
+            Right = new ConstantExpression {
+                Type = typeof(int),
+                Value = 2
+            }
+        },
+        ReturnType = typeof(bool)
+    }
+      */
   ```
 
 ## Individual nodes represented in the final string
