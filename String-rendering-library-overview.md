@@ -37,7 +37,7 @@ but the additional information is not always necessary, and can make it even har
 
 The string rendering library is implemented as a set of `.ToString` extension methods on the various types used in expression trees -- `Expression`, `CatchBlock` etc.. You pass in the formatter name to use when rendering the string (and optionally the language for rendering literals and type names; see below).
 
-There are currently four available formatters:
+There are currently five available formatters:
 
 * `C#` -- C#-style pseudocode
 
