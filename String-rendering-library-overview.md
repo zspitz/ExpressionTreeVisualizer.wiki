@@ -39,7 +39,7 @@ The string rendering library is implemented as a set of `.ToString` extension me
 
 There are currently four available formatters:
 
-* `C#` -- C#-style psuedocode
+* `C#` -- C#-style pseudocode
 
   ```csharp
   Console.WriteLine(expr.ToString("C#"));
@@ -65,12 +65,17 @@ There are currently four available formatters:
     // using static System.Linq.Expressions.Expression
 
     Lambda(
-        Call(
-            MakeMemberAccess(p,
-                typeof(Person).GetProperty("LastName")
+        Equal(
+            Convert(
+                MakeMemberAccess(
+                    MakeMemberAccess(p,
+                        typeof(Person).GetProperty("DOB")
+                    ),
+                    typeof(DateTime).GetProperty("DayOfWeek")
+                ),
+                typeof(int)
             ),
-            typeof(string).GetMethod("StartsWith"),
-            Constant("A")
+            Constant(2)
         ),
         var p = Parameter(
             typeof(Person),
@@ -83,7 +88,7 @@ There are currently four available formatters:
 * `Object notation` -- describes objects and collections using initializer syntax:
 
   ```csharp
-  Console.WriteLine(expr.ToString("Factory methods"));
+  Console.WriteLine(expr.ToString("Object notation"));
   /*
     new Expression<Func<Person, bool>> {
         NodeType = ExpressionType.Lambda,
@@ -122,7 +127,23 @@ There are currently four available formatters:
         },
         ReturnType = typeof(bool)
     }
-      */
+  */
+  ```
+
+* `Textual tree` -- describes the structure of the expression tree: node type, reflection type, name and value, as appropriate
+
+  ```csharp
+  Console.WriteLine(expr.ToString("Textual tree"));
+  /*
+    Lambda (Func<Person, bool>)
+        Parameters[0] - Parameter (Person) p
+        Body - Equal (bool)
+            Left - Convert (int)
+                Operand - MemberAccess (DayOfWeek) DayOfWeek
+                    Expression - MemberAccess (DateTime) DOB
+                        Expression - Parameter (Person) p
+            Right - Constant (int) = 2
+  */
   ```
 
 ## Individual nodes represented in the final string
