@@ -21,7 +21,7 @@ It is possible to create an installer and upload that to the VS marketplace, and
 - https://developercommunity.visualstudio.com/idea/463047/enable-custom-visualizer-authors-to-wrap-them-in-v.html  
   **Closed!** -- "Not among the features we are able to fit into the near future roadmap."
 
-## Debuggee environment in visalizer
+## Information about the debuggee environment in the visualizer
 
 It would be nice to know some details about the debuggee environment:
 
