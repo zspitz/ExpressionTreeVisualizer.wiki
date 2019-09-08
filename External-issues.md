@@ -16,6 +16,8 @@ Part of this is that there are no update notifications in VS.
 
 It is possible to create an installer and upload that to the VS marketplace, and thus make use of VS upload notifications. But this is suboptimal.
 
+### Links
+
 - https://developercommunity.visualstudio.com/idea/463047/enable-custom-visualizer-authors-to-wrap-them-in-v.html  
   **Closed!** -- "Not among the features we are able to fit into the near future roadmap."
 
@@ -26,6 +28,8 @@ It would be nice to know some details about the debuggee environment:
 - The current language of the source
 - The current assembly
 - The current file and line number
+
+### Links
 
 - https://developercommunity.visualstudio.com/idea/726810/api-for-visualizers-on-debuggee-environment.html  
 - https://stackoverflow.com/questions/55954016/detect-source-language-at-runtime-from-within-debugging-visualizer
