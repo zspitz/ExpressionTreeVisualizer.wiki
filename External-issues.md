@@ -1,3 +1,5 @@
+This is a list of issues I've come up against while developing this visualizer.
+
 ## Reading the expression with the object being visualized
 
 It would be nice to know within the visualizer what expression is being visualized. We could then easily [create expressions that could be pasted into the Watch window.](https://github.com/zspitz/ExpressionToString/wiki/Context-menu#copy-watch-expression)
@@ -14,7 +16,7 @@ Currently, visualizers need to be downloaded or compiled from source and [pasted
 
 Part of this is that there are no update notifications in VS.
 
-It is possible to create an installer and upload that to the VS marketplace, and thus make use of VS upload notifications. But this is suboptimal.
+It is possible to create an installer and upload that to the VS marketplace, and thus make use of VS upload notifications. But this is suboptimal. It also means that the visualizer cannot be upgraded directly from Visual Studio, nor by the extension manager that comes up when all instances of VS are closed.
 
 #### Links
 
