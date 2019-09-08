@@ -4,7 +4,7 @@ It would be nice to know within the visualizer what expression is being visualiz
 
 ### Links
 
-- https://developercommunity.visualstudio.com/idea/503782/api-for-visualized-expression-in-custom-visualizer.html
+- https://developercommunity.visualstudio.com/idea/503782/api-for-visualized-expression-in-custom-visualizer.html  
   **Closed!** -- "We are unable to investigate this issue as we prioritize all incoming feedback based on their breadth of community impact."
 - https://stackoverflow.com/questions/54749716/visualized-expression-in-custom-data-visualizer
 
