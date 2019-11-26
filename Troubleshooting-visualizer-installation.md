@@ -6,6 +6,15 @@
 
    ![Unblock](unblock.jpg)
 
-2. The [releases page](https://github.com/zspitz/ExpressionToString/releases) contains two versions of the visualizer DLL -- one built against VS 2019 and one built against VS 2017. Choose the one that matches your version of Visual Studio, along with the dependent DLL.
+2. Under VS 2019, you can use the visualizer with projects that target frameworks other than .NET Framework, by placing an additional copy of the DLLs in a subfolder of the main visualizer folder:
 
-3. Under VS 2019, it is possible to use the visualizer with .NET Core projects. You may need to put the visualizer in a subfolder called **netstandard2.0**, under the folder where you would normally have installed the visualizer. (This was to have been resolved for VS 2019, but it appears to still be an issue -- see [here](https://developercommunity.visualstudio.com/content/problem/562662/vs2019-custom-debugger-visualizer-for-net-fx-and-c.html)
+    - _VisualStudioInstallPath_ `\Common7\Packages\Debugger\Visualizers\` _framework_
+    - `My Documents\` _VisualStudioVersion_ `\Visualizers\` _framework_
+
+    where _framework_ is one of the following:
+
+    * for a project targting a .NET Standard compatible framework, use `netstandard2.0`
+    * for a .NET Core project, use `netcoreapp`
+    * for a .NET Framework project, use `net2.0`
+
+    ([Reference (in the Solution section)](https://developercommunity.visualstudio.com/content/problem/562662/vs2019-custom-debugger-visualizer-for-net-fx-and-c.html))
