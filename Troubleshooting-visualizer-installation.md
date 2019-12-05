@@ -17,4 +17,4 @@
     * for a .NET Core project, use `netcoreapp`
     * for a .NET Framework project, use `net2.0`
 
-    ([Reference (in the Solution section)](https://developercommunity.visualstudio.com/content/problem/562662/vs2019-custom-debugger-visualizer-for-net-fx-and-c.html))
+    ([Reference](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-install-a-visualizer?view=vs-2017))
