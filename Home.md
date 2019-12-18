@@ -1,24 +1,5 @@
-This project consists of:
-
-* a library for generating string representations of expression trees (and related types):
-
-    ```csharp
-    Expression<Func<Person, bool>> expr = p => 
-        p.LastName.StartsWith("A");
-
-    Console.WriteLine(expr.ToString("C#"));
-    /*
-        (Person p) => p.LastName.StartsWith("A")
-    */
-
-    Console.WriteLine(expr.ToString("Visual Basic"));
-    /*
-        Function(p As Person) p.LastName.StartsWith("A")
-    */
-    ```
-
-* a Visual Studio debugging visualizer for inspecting expression trees (and related types):
+Welcome to ExpressionTreeVisualizer. This is a Visual Studio debugging visualizer for inspecting expression trees (and related types):
 
   ![Screenshot](home-screenshot.png)
 
-See the [string library](https://github.com/zspitz/ExpressionToString/wiki/String-rendering-library-overview), and [visualizer](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-overview) wiki pages for more information.
+See the [visualizer](https://github.com/zspitz/ExpressionToString/wiki/Visualizer-overview) wiki page for more information.
