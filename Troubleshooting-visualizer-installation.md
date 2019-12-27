@@ -6,6 +6,8 @@
 
    ![Unblock](unblock.jpg)
 
+  Note that for a ZIP file, it's usually enough to unblock the ZIP file; there's no need to unblock the inner files.
+
 2. Under VS 2019, you can use the visualizer with projects that target frameworks other than .NET Framework, by placing an additional copy of the DLLs in a subfolder of the main visualizer folder:
 
     - _VisualStudioInstallPath_ `\Common7\Packages\Debugger\Visualizers\` _framework_
@@ -18,3 +20,5 @@
     * for a .NET Framework project, use `net2.0`
 
     ([Reference](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-install-a-visualizer?view=vs-2017))
+
+  The ZIP file from the releases page internally follows this folder structure.
