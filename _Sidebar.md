@@ -1,6 +1,6 @@
 ### Visualizer
 
-* [Overview](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Visualizer-overview)
+* [Overview](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Home)
 * [Treeview](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Visualizer-treeview)
 * [Treeview context menu](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Context-menu)
 * [Troubleshooting visualizer installation](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Troubleshooting-visualizer-installation)
