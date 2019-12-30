@@ -9,4 +9,4 @@
 
 * [Changelog / Roadmap](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Changelog-%5C--Roadmap)
 * [Project / solution structure](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Solution-structure)
-* [Contributing](https://github.com/zspitz/ExpressionTreeVisualizer/blob/master/CONTRIBUTING.md)
+* [Contributing / Feedback](https://github.com/zspitz/ExpressionTreeVisualizer/tree/master#contributing--feedback)
