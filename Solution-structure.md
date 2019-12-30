@@ -1,41 +1,36 @@
-Some general rules:
+The original architecture for debugging visualizers was a single DLL. But with the arrival of Visual Studio 2019, and debugging non-Framework .NET implementations (.NET Core, .NET Standard), a new architecture has been introduced. Visualizers are split into two DLLs:
 
-* Projects whose name starts with `Visualizer` are visualizer-related projects
-* Projects whose name starts with `Tests` are test- and test-related projects
-* Projects whose name starts with `_` are scratchpad projects, tests of various expression trees using the visualizer development host
+1. a debugger component, loaded into Visual Studio
+2. and a debuggee component, loaded into the process being debugged.
 
-Code itself (not tests) lives in these two projects:
+If the target of the debugging visualizer is serializable, then the two components can pass the target object between them via serialization and deserialization. For expression trees -- which are not serializable -- we have to introduce a set of wrapper classes which pass the necessary information between the two components.
 
-| Project | Description | Type | Contains | Depends on |
-| -- | -- | -- | -- | -- |
-| Shared | Rendering library code | Shared code | `ToString` extension methods<br/>Formatters<br/>Literal rendering<br/>Format string parsing |
-| Visualizer.Shared | Visualizer code | Shared code | `VisualizerData`<br/>`VisualizerWindow`<br/>`VisualizerDataControl`<br/>`WpfAutoGrid` | Shared
+In addition, we want to package the UI components -- views and viewmodels -- in a NuGet package, for reuse in other projects.
 
-Projects which describe various deployments:
+To sum up, there are three compilation units:
 
-| Project | Description | Type | Depends on |
-| -- | -- | -- | -- |
-| ExpressionToString | Builds the NuGet package | .NET Standard 2.0 | Shared |
-| Visualizer.2017 | Builds the visualizer against VS 2017 | .NET Framework class library | Visualizer.Shared<br/>Shared
-| Visualizer.2019 | Builds the visualizer against VS 2019 | .NET Framework class library | Visualizer.Shared<br/>Shared
+* debuggee component (**Debuggee**)
+* debugger component (**Visualizer**)
+* UI controls and viewmodels (**Package**)
 
-Test (and test-related) projects:
+There are also three shared projects:
 
-| Project | Description | Type | Contains | Depends on |
-| -- | -- | -- | -- | -- |
-| Tests.Common | Base class supplying test expressions | .NET Core xUnit test project | `CompilerGeneratedBase`<br/>`ConstructedBase` | Shared
-| Tests.Common.VB | VB.NET compiler-generated test expressions | .NET Core xUnit test project | `VBCompilerGeneratedBase` |
-| Tests.DotNetCore | Rendering library tests<br/>Format string parsing tests<br/>Literal rendering tests | .NET Core xUnit test project | | Tests.Common<br/>Tests.Common.VB |
-| Tests.Visualizer | `VisualizerData` tests | .NET Framework | | Visualizer.Shared<br/>Tests.Common<br/>Tests.Common.VB |
-| Tests.DataGenerator | Generates initial test data for a given formatter | .NET Core | | Tests.Common<br/>Tests.Common.VB |
+* **Serialization** -- the serializable wrapper classes, which are used by all three compilation units
+* **UI** -- shared UI components, used by **Visualizer** and **Package**
+* **Visualizer.Xaml** -- the VisualizerWindow control written in XAML; SDK projects don't support XAML outside of .NET Core 3, but XAML in a shared project seems to work.
 
-Namespaces across the solution:
+and two additional projects:
 
-| Namespace | Description |
-| --- | --- |
-| `ExpressionToString` | Exposes the extension methods |
-| `ExpressionToString.Util` | Utility functions, including utility extension methods |
-| `ExpressionToString.Tests` | Tests of the string rendering library |
-| `ExpressionToString.Tests.Objects` | Expression (and related) objects used in tests |
-| `ExpressionToString.Tests.Visualizer` | Tests of the `VisualizerData` class |
-| `ExpressionToString.Visualizer`<br>`ExpressionToString.Visualizer.Util` | Visualizer code and utility functions |
+* **PostBuild** -- building this project will copy the built visualizer DLLs into the appropriate folders
+* **Tests.Visualizer** -- unit tests on the view models
+
+| Project | Namespace(s) | Description |
+| --- | --- | --- |
+| **Debuggee** | ExpressionTreeVisualizer | Debuggee component (references **Serialization** |
+| **Package** | ExpressionTreeVisualizer | UI controls + viewmodels, as NuGet package ([WIP](https://github.com/zspitz/ExpressionTreeVisualizer/issues/99)) |
+| **PostBuild** | | Post-build event which copies the output DLLs to the visualizer folder |
+| **Serialization** | ExpressionTreeVisualizer.Serialization | Wrapper classes used by **Debuggee** and **Visualizer** to communicate with one another |
+| **Tests.Visualizer** | ExpressionTreeVisualizer.Tests | Automated tests |
+| **UI** | ExpressionTreeVisualizer | Views and viewmodels |
+| **Visualizer.Xaml** | ExpressionTreeVisualizer | `VisualizerWindow`, written in XAML |
+| **Visualizer** | ExpressionTreeVisualizer | Debugger component |
