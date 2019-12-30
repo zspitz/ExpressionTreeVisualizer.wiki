@@ -24,7 +24,7 @@ This command respects the value of the **Language** setting -- if **Visual Basic
 
 ![Prompt for debugged expression](expression-prompt.png)
 
-This value can be changed from the **Expression** field on the visualizer.
+This value can be changed in the **Expression** textbox on the visualizer.
 
 ## Help links
 
