@@ -2,4 +2,4 @@ Welcome to **Expression Tree Visualizer**. This is a Visual Studio debugging vis
 
   ![Screenshot](home-screenshot.png)
 
-See the [visualizer](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Visualizer-overview) wiki page for more information.
+See the [**Overview**](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Visualizer-overview) for more information.
