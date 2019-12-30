@@ -18,7 +18,7 @@
 
 ## 1.4
 
-* [Context menu](https://github.com/zspitz/ExpressionToString/wiki/Context-menu)
+* [Context menu](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Context-menu)
 
 ## 1.2
 

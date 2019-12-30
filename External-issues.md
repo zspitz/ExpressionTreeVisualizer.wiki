@@ -2,7 +2,7 @@ This is a list of issues I've come up against while developing this visualizer.
 
 ## Reading the expression with the object being visualized
 
-It would be nice to know within the visualizer what expression is being visualized. We could then easily [create expressions that could be pasted into the Watch window.](https://github.com/zspitz/ExpressionToString/wiki/Context-menu#copy-watch-expression)
+It would be nice to know within the visualizer what expression is being visualized. We could then easily [create expressions that could be pasted into the Watch window.](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Context-menu#copy-watch-expression)
 
 #### Links
 
