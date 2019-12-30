@@ -6,7 +6,7 @@ The UI consists of the following parts:
 
 1. [Treeview showing the structure of the expression tree](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Visualizer-treeview)
 2. Source code representation of the tree, using the [string rendering library](https://github.com/zspitz/ExpressionTreeToString)
-3. End nodes -- expressions that aren't composed of other expressions:
+3. [End nodes ](#end-nodes) -- expressions that aren't composed of other expressions:
     * Parameters of lambda expressions
     * Closed-over variables from an outside scope
     * Constant values
