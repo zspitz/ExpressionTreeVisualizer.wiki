@@ -11,7 +11,6 @@
 
 ### Project
 
-* [Changelog](https://github.com/zspitz/ExpressionToString/wiki/Changelog)
-* [Roadmap](https://github.com/zspitz/ExpressionToString/wiki/Roadmap)
-* [Description of projects within solution](https://github.com/zspitz/ExpressionToString/wiki/Solution-structure)
+* [Changelog / Roadmap](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Changelog-%5C--Roadmap)
+* [Project / solution structure](https://github.com/zspitz/ExpressionToString/wiki/Solution-structure)
 * [Contributing](https://github.com/zspitz/ExpressionToString/blob/master/CONTRIBUTING.md)
