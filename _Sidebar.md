@@ -7,6 +7,6 @@
 
 ### Project
 
-* [Changelog / Roadmap](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Changelog-%5C--Roadmap)
+* [Changelog / Roadmap](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Changelog--and--Roadmap)
 * [Project / solution structure](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Solution-structure)
 * [Contributing / Feedback](https://github.com/zspitz/ExpressionTreeVisualizer/tree/master#contributing--feedback)
