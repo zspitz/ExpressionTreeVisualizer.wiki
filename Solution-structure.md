@@ -26,7 +26,7 @@ and two additional projects:
 
 | Project | Namespace(s) | Description |
 | --- | --- | --- |
-| **Debuggee** | ExpressionTreeVisualizer | Debuggee component (references **Serialization** |
+| **Debuggee** | ExpressionTreeVisualizer | Debuggee component -- `VisualizerDataObjectSource` |
 | **Package** | ExpressionTreeVisualizer | UI controls + viewmodels, as NuGet package ([WIP](https://github.com/zspitz/ExpressionTreeVisualizer/issues/99)) |
 | **PostBuild** | | Post-build event which copies the output DLLs to the visualizer folder |
 | **Serialization** | ExpressionTreeVisualizer.Serialization | Wrapper classes used by **Debuggee** and **Visualizer** to communicate with one another |
