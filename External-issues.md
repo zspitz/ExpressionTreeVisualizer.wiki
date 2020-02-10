@@ -14,7 +14,7 @@ It would be nice to know within the visualizer what expression is being visualiz
 
 Currently, visualizers need to be downloaded or compiled from source and [pasted into one of two folders](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-install-a-visualizer?view=vs-2019); unlike extensions which can be added directly from within Visual Studio.
 
-Part of this is that there are no update notifications in VS.
+Because the visualizer isn't installed like regular extensions, the user isn't notified in VS of new versions of the visualizer.
 
 It is possible to create an installer and upload that to the VS marketplace, and thus make use of VS upload notifications. But this is suboptimal. It also means that the visualizer cannot be upgraded directly from Visual Studio, nor by the extension manager that comes up when all instances of VS are closed.
 
