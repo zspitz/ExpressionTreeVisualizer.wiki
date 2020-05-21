@@ -34,3 +34,7 @@ and two additional projects:
 | **Visualizer** | ExpressionTreeVisualizer | Debugger component |
 
 Note that some common functionality for visualizers is provided by [Periscope](https://github.com/zspitz/Periscope).
+
+The following is a table of how various pieces are spread out between the projects:
+
+![image](https://user-images.githubusercontent.com/312166/82133788-9a062900-97f8-11ea-8a17-3cafdc115540.png)
