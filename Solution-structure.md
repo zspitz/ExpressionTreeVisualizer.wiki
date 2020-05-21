@@ -17,7 +17,6 @@ There are also three shared projects:
 
 * **Serialization** -- the serializable wrapper classes, which are used by all three compilation units
 * **UI** -- shared UI components, used by **Visualizer** and **Package**
-* **Visualizer.Xaml** -- the VisualizerWindow control written in XAML; SDK projects don't support XAML outside of .NET Core 3, but XAML in a shared project seems to work.
 
 and two additional projects:
 
@@ -27,10 +26,11 @@ and two additional projects:
 | Project | Namespace(s) | Description |
 | --- | --- | --- |
 | **Debuggee** | ExpressionTreeVisualizer | Debuggee component -- `VisualizerDataObjectSource` |
-| **Package** | ExpressionTreeVisualizer | UI controls + viewmodels, as NuGet package ([WIP](https://github.com/zspitz/ExpressionTreeVisualizer/issues/99)) |
+| **Package** | ExpressionTreeVisualizer | UI controls + viewmodels, as [NuGet package](https://www.nuget.org/packages/ExpressionTreeVisualizer.UI/) |
 | **PostBuild** | | Post-build event which copies the output DLLs to the visualizer folder |
 | **Serialization** | ExpressionTreeVisualizer.Serialization | Wrapper classes used by **Debuggee** and **Visualizer** to communicate with one another |
 | **Tests.Visualizer** | ExpressionTreeVisualizer.Tests | Automated tests |
 | **UI** | ExpressionTreeVisualizer | Views and viewmodels |
-| **Visualizer.Xaml** | ExpressionTreeVisualizer | `VisualizerWindow`, written in XAML |
 | **Visualizer** | ExpressionTreeVisualizer | Debugger component |
+
+Note that some common functionality for visualizers is provided by [Periscope](https://github.com/zspitz/Periscope).
