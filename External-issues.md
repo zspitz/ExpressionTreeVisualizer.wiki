@@ -1,18 +1,31 @@
 This is a list of issues I've come up against while developing visualizers.
 
-## Instances of `ValueType` aren't passed along to the debuggee side, or cause the debugged program to crash
+## Value-type values aren't passed along to the debuggee side, or cause the debugged program to crash
 
 See https://github.com/zspitz/DateTimeVisualizer/issues/7, and the [developercommunity issue](https://developercommunity.visualstudio.com/content/problem/1084493/custom-debugging-visualizer-targeting-an-unboxed-e.html).
 
 ## Reading the expression with the object being visualized
 
-It would be nice to know within the visualizer what expression is being visualized. We could then easily [create expressions that could be pasted into the Watch window.](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Context-menu#copy-watch-expression)
+It would be nice to know within the visualizer what expression is being visualized. We could then easily [create expressions that could be pasted into the Watch window](https://github.com/zspitz/ExpressionTreeVisualizer/wiki/Context-menu#copy-watch-expression). We're currently working around this by [prompting the user for the expression when needed](https://github.com/zspitz/Periscope/blob/master/Visualizer.cs#L39).
 
 #### Links
 
 - https://developercommunity.visualstudio.com/idea/503782/api-for-visualized-expression-in-custom-visualizer.html  
   **Closed!** -- "We are unable to investigate this issue as we prioritize all incoming feedback based on their breadth of community impact."
 - https://stackoverflow.com/questions/54749716/visualized-expression-in-custom-data-visualizer
+
+## Other information about the debuggee environment in the visualizer
+
+It would be nice to know some details about the debuggee environment:
+
+- The current language of the source
+- The current assembly
+- The current file and line number
+
+#### Links
+
+- https://developercommunity.visualstudio.com/idea/726810/api-for-visualizers-on-debuggee-environment.html  
+- https://stackoverflow.com/questions/55954016/detect-source-language-at-runtime-from-within-debugging-visualizer
 
 ## Better deployment story for visualizers
 
@@ -26,16 +39,3 @@ It is possible to create an installer and upload that to the VS marketplace, and
 
 - https://developercommunity.visualstudio.com/idea/463047/enable-custom-visualizer-authors-to-wrap-them-in-v.html  
   **Closed!** -- "Not among the features we are able to fit into the near future roadmap."
-
-## Information about the debuggee environment in the visualizer
-
-It would be nice to know some details about the debuggee environment:
-
-- The current language of the source
-- The current assembly
-- The current file and line number
-
-#### Links
-
-- https://developercommunity.visualstudio.com/idea/726810/api-for-visualizers-on-debuggee-environment.html  
-- https://stackoverflow.com/questions/55954016/detect-source-language-at-runtime-from-within-debugging-visualizer
