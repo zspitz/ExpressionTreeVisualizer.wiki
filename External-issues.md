@@ -1,4 +1,8 @@
-This is a list of issues I've come up against while developing this visualizer.
+This is a list of issues I've come up against while developing visualizers.
+
+## Instances of `ValueType` aren't passed along to the debuggee side, or cause the debugged program to crash
+
+See https://github.com/zspitz/DateTimeVisualizer/issues/7, and the [developercommunity issue](https://developercommunity.visualstudio.com/content/problem/1084493/custom-debugging-visualizer-targeting-an-unboxed-e.html).
 
 ## Reading the expression with the object being visualized
 
