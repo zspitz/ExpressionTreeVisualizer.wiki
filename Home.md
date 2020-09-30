@@ -37,7 +37,7 @@ Click the gear:
 
 ![Settings popup](settings.png)
 
-The **Formatter** and **Language** settings correspond to the [`formatter`](https://github.com/zspitz/ExpressionTreeToString/wiki/Available-renderers) and [`language`](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter) parameters used by the [string rendering library](https://github.com/zspitz/ExpressionTreeToString).
+The **Renderer** and **Language** settings correspond to the [renderer](https://github.com/zspitz/ExpressionTreeToString/wiki/Available-renderers) and [language](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter) parameters used by the [string rendering library](https://github.com/zspitz/ExpressionTreeToString).
 
 Note that the **Language** setting also affects how types and literals are shown in the rest of the visualizer, e.g. (`int` vs. `Integer`, and `true` vs. `True`):
 
