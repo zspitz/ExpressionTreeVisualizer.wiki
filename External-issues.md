@@ -2,7 +2,9 @@ This is a list of issues I've come up against while developing visualizers.
 
 ## Value-type values aren't passed along to the debuggee side, or cause the debugged program to crash
 
-See https://github.com/zspitz/DateTimeVisualizer/issues/7, and the [developercommunity issue](https://developercommunity.visualstudio.com/content/problem/1084493/custom-debugging-visualizer-targeting-an-unboxed-e.html).
+* https://github.com/zspitz/DateTimeVisualizer/issues/7
+* [DeveloperCommunity report](https://developercommunity.visualstudio.com/content/problem/1084493/custom-debugging-visualizer-targeting-an-unboxed-e.html)
+* [StackOverflow question](https://stackoverflow.com/questions/67152796/debugging-visualizer-which-targets-datetime-doesnt-transfer-the-value)
 
 ## Reading the expression with the object being visualized
 
@@ -25,6 +27,7 @@ It would be nice to know some details about the debuggee environment:
 #### Links
 
 - https://developercommunity.visualstudio.com/idea/726810/api-for-visualizers-on-debuggee-environment.html  
+  As of Sept. 2019 "Your suggestion has been queued up for prioritization. Feature suggestions are prioritized based on the value to our broader developer community and the product roadmap. We may not be able to pursue this one immediately, but we will continue to monitor it up to 90 days for community input." Since then, _crickets_.
 - https://stackoverflow.com/questions/55954016/detect-source-language-at-runtime-from-within-debugging-visualizer
 
 ## Better deployment story for visualizers
