@@ -18,9 +18,9 @@ The UI consists of the following parts:
 
 Each end node type has various properties, but not all properties are relevant to all end node types, e.g. parameters don't have a value, because the value is passed into the function call:
 
-| | Name | Type | Value | <b>Closure</b><br/><sup>CLR type of compiler-generated closure container instance</sup> |
+| | Name | Type | Value | Closure |
 | --- | --- | --- | --- | --- |
-| <sup>Description</sup> | CLR type of the expression which the node represents | 
+| <sup>Description</sup> | <sup>CLR type of the expression<br/>which the node represents</sup> | | | <sup>CLR type of closure container/sup> | 
 | Parameters            | y | y |   |   |
 | Closed-over variables | y | y | y | y |
 | Constants             |   | y | y |   |
