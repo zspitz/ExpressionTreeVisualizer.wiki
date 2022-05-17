@@ -18,12 +18,12 @@ The UI consists of the following parts:
 
 Each end node type has various properties, but not all properties are relevant to all end node types, e.g. parameters don't have a value, because the value is passed into the function call:
 
-| Description | Parameters | Closed-over variables | Constants | Defaults |
-| ---  | --- | --- | --- | ---
-| **Name** | y | y | | |
-| **Type**<br/>The CLR type of the expression which the node represents | y | y | y | y |
-| **Value** | | y | y | y |
-| **Closure**<br/>The name of the variable's scope | | y | |
+| | <b>Name</b><br/><sup>·</sup> | <b>Type</b><br/><sup>CLR type of the expression which the node represents</sup> | <b>Value</b><br/><sup>·</sup> | <b>Closure</b><br/><sup>The name of the variable's scope</sup> |
+| --- | --- | --- | --- | --- |
+| Parameters            | y | y |   |   |
+| Closed-over variables | y | y | y | y |
+| Constants             |   | y | y |   |
+| Defaults              |   | y | y |   |
 
 Note that even though closed-over variables are technically member-access expressions (on a compiler-generated hidden class instance), it's more useful to treat them as end nodes.
 
